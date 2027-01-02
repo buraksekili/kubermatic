@@ -24,4 +24,9 @@ Simply run `hack/versions-gen.sh`. Use `-json` for JSON output.
 
 When an occurrence cannot be resolved anymore, version-reporter will exit with a non-zero code, triggering a presubmit to fail. This is a sign to the developer that they somehow refactored the code in a way where the reporter is not sure what happened. If this was you, then it's now your task to simply update the `hack/versions.yaml` accordingly.
 
-When new software products are added to KKP, there is no mechanism that forces us to remember to add it to the `versions.yaml`.
+When new software products are added to KKP, unit tests in `pkg/install/images` fail until the product is in the `versions.yaml`. They compare the file with
+
+* the images that Go code deploys. Each product lists the repositories of its images under `images`.
+* the Helm charts in `charts/` that have dependencies.
+
+The tests do not check addons, default applications and Helm charts without dependencies, and they do not check that an occurrence points to the version of the right image.

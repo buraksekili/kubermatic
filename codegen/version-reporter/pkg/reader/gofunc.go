@@ -19,10 +19,12 @@ package reader
 import (
 	"fmt"
 
+	kubermaticv1 "k8c.io/kubermatic/sdk/v2/apis/kubermatic/v1"
 	"k8c.io/kubermatic/sdk/v2/semver"
 	"k8c.io/kubermatic/v2/pkg/defaulting"
 	"k8c.io/kubermatic/v2/pkg/resources/cloudcontroller"
 	"k8c.io/kubermatic/v2/pkg/resources/dns"
+	"k8c.io/kubermatic/v2/pkg/resources/etcd"
 	"k8c.io/kubermatic/v2/pkg/resources/konnectivity"
 	kubernetesdashboard "k8c.io/kubermatic/v2/pkg/resources/kubernetes-dashboard"
 	"k8c.io/kubermatic/v2/pkg/version"
@@ -47,6 +49,11 @@ var versionProviderFuncs = map[string]versionProviderFunc{
 	},
 	"callCoreDNSVersion": func(clusterVersion semver.Semver) (string, error) {
 		return dns.CoreDNSVersion(clusterVersion.Semver()), nil
+	},
+	"callEtcdVersion": func(clusterVersion semver.Semver) (string, error) {
+		cluster := &kubermaticv1.Cluster{}
+		cluster.Status.Versions.Apiserver = clusterVersion
+		return etcd.ImageTag(cluster), nil
 	},
 	"callKonnectivityVersion": func(clusterVersion semver.Semver) (string, error) {
 		return konnectivity.NetworkProxyVersion(clusterVersion), nil

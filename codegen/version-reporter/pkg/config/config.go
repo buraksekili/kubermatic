@@ -30,8 +30,11 @@ type Config struct {
 }
 
 type SoftwareProduct struct {
-	Name        string             `yaml:"name" json:"name"`
-	SourceURL   string             `yaml:"source" json:"source"`
+	Name      string `yaml:"name" json:"name"`
+	SourceURL string `yaml:"source" json:"source"`
+	// Images are the repositories (without tags) of the images that Go code deploys for
+	// this product. Images that come from Helm charts or addons are not listed.
+	Images      []string           `yaml:"images,omitempty" json:"images,omitempty"`
 	Occurrences []VersionReference `yaml:"occurrences" json:"occurrences"`
 }
 

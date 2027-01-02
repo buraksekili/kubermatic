@@ -71,6 +71,12 @@ func FormatTable(cfg *config.Config, dest io.Writer) error {
 	)
 
 	for _, product := range cfg.Products {
+		if len(product.Occurrences) == 0 {
+			if err := table.Append(append([]string{product.Name, "Not tracked", ""}, versionColumns(nil)...)); err != nil {
+				return err
+			}
+		}
+
 		for _, occ := range product.Occurrences {
 			row := []string{product.Name, occ.TypeName(), occ.String()}
 			if err := table.Append(append(row, versionColumns(occ.Versions)...)); err != nil {

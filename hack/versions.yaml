@@ -17,6 +17,8 @@
 products:
   - name: "CCM: Anexia"
     source: https://github.com/anexia-it/k8s-anexia-ccm
+    images:
+      - anx-cr.io/anexia/anx-cloud-controller-manager
     occurrences:
       - goConstant:
           package: k8c.io/kubermatic/v2/pkg/resources/cloudcontroller
@@ -24,24 +26,32 @@ products:
 
   - name: "CCM: AWS"
     source: https://github.com/kubernetes/cloud-provider-aws
+    images:
+      - registry.k8s.io/provider-aws/cloud-controller-manager
     occurrences:
       - goFunction:
           function: callAWSCCMVersion
 
   - name: "CCM: Azure"
     source: https://github.com/kubernetes/cloud-provider-azure
+    images:
+      - mcr.microsoft.com/oss/v2/kubernetes/azure-cloud-controller-manager
     occurrences:
       - goFunction:
           function: callAzureCCMVersion
 
   - name: "CCM: DigitalOcean"
     source: https://github.com/digitalocean/digitalocean-cloud-controller-manager
+    images:
+      - docker.io/digitalocean/digitalocean-cloud-controller-manager
     occurrences:
       - goFunction:
           function: callDigitaloceanCCMVersion
 
   - name: "CCM: Hetzner"
     source: https://github.com/hetznercloud/hcloud-cloud-controller-manager
+    images:
+      - docker.io/hetznercloud/hcloud-cloud-controller-manager
     occurrences:
       - goConstant:
           package: k8c.io/kubermatic/v2/pkg/resources/cloudcontroller
@@ -49,12 +59,16 @@ products:
 
   - name: "CCM: GCP"
     source: https://github.com/kubernetes/cloud-provider-gcp
+    images:
+      - registry.k8s.io/cloud-provider-gcp/cloud-controller-manager
     occurrences:
       - goFunction:
           function: callGCPCCMVersion
 
   - name: "CCM: KubeVirt"
     source: https://github.com/kubermatic/cloud-provider-kubevirt
+    images:
+      - quay.io/kubevirt/kubevirt-cloud-controller-manager
     occurrences:
       - goConstant:
           package: k8c.io/kubermatic/v2/pkg/resources/cloudcontroller
@@ -62,18 +76,24 @@ products:
 
   - name: "CCM: OpenStack"
     source: https://github.com/kubernetes/cloud-provider-openstack
+    images:
+      - registry.k8s.io/provider-os/openstack-cloud-controller-manager
     occurrences:
       - goFunction:
           function: callOpenStackCCMVersion
 
   - name: "CCM: vSphere"
     source: https://github.com/kubernetes/cloud-provider-vsphere
+    images:
+      - registry.k8s.io/cloud-pv-vsphere/cloud-provider-vsphere
     occurrences:
       - goFunction:
           function: callVSphereCCMVersion
 
   - name: KubeVirt CSI
     source: https://github.com/kubermatic/kubevirt-csi-driver-operator
+    images:
+      - quay.io/kubermatic/kubevirt-csi-driver
     occurrences:
       - goConstant:
           package: k8c.io/kubermatic/v2/pkg/resources/csi/kubevirt
@@ -81,6 +101,8 @@ products:
 
   - name: VMware Cloud Director CSI
     source: https://github.com/vmware/cloud-director-named-disk-csi-driver
+    images:
+      - projects.registry.vmware.com/vmware-cloud-director/cloud-director-named-disk-csi-driver
     occurrences:
       - goConstant:
           package: k8c.io/kubermatic/v2/pkg/resources/csi/vmwareclouddirector
@@ -88,12 +110,17 @@ products:
 
   - name: CoreDNS
     source: https://github.com/kubernetes/kubernetes
+    images:
+      - registry.k8s.io/coredns/coredns
     occurrences:
       - goFunction:
           function: callCoreDNSVersion
 
   - name: Konnectivity
     source: https://github.com/kubernetes-sigs/apiserver-network-proxy
+    images:
+      - registry.k8s.io/kas-network-proxy/proxy-agent
+      - registry.k8s.io/kas-network-proxy/proxy-server
     occurrences:
       - goFunction:
           function: callKonnectivityVersion
@@ -107,6 +134,9 @@ products:
 
   - name: Kubernetes Dashboard
     source: https://github.com/kubernetes/dashboard
+    images:
+      - docker.io/kubernetesui/dashboard
+      - docker.io/kubernetesui/metrics-scraper
     occurrences:
       - goFunction:
           function: callKubernetesDashboardVersion
@@ -116,6 +146,8 @@ products:
 
   - name: machine-controller (MC)
     source: https://github.com/kubermatic/machine-controller
+    images:
+      - quay.io/kubermatic/machine-controller
     occurrences:
       - goConstant:
           package: k8c.io/kubermatic/v2/pkg/resources/machinecontroller
@@ -123,6 +155,8 @@ products:
 
   - name: Operating System Manager (OSM)
     source: https://github.com/kubermatic/operating-system-manager
+    images:
+      - quay.io/kubermatic/operating-system-manager
     occurrences:
       - goConstant:
           package: k8c.io/kubermatic/v2/pkg/resources/operatingsystemmanager
@@ -130,6 +164,8 @@ products:
 
   - name: Metrics Server
     source: https://github.com/kubernetes-sigs/metrics-server
+    images:
+      - registry.k8s.io/metrics-server/metrics-server
     occurrences:
       - goConstant:
           package: k8c.io/kubermatic/v2/pkg/resources/metrics-server
@@ -140,6 +176,8 @@ products:
 
   - name: KubeLB (Enterprise Edition)
     source: https://github.com/kubermatic/kubelb
+    images:
+      - quay.io/kubermatic/kubelb-ccm-ee
     occurrences:
       - goConstant:
           package: k8c.io/kubermatic/v2/pkg/ee/kubelb/resources/seed-cluster
@@ -147,6 +185,8 @@ products:
 
   - name: KubeOne
     source: https://github.com/kubermatic/kubeone
+    images:
+      - quay.io/kubermatic/kubeone
     occurrences:
       - goConstant:
           package: k8c.io/kubermatic/v2/pkg/resources
@@ -154,6 +194,8 @@ products:
 
   - name: Util
     source: https://quay.io/repository/kubermatic/util
+    images:
+      - quay.io/kubermatic/util
     occurrences:
       - goConstant:
           package: k8c.io/kubermatic/v2/pkg/resources
@@ -175,6 +217,8 @@ products:
 
   - name: Metering
     source: https://github.com/kubermatic/kubermatic
+    images:
+      - quay.io/kubermatic/metering
     occurrences:
       - goConstant:
           package: k8c.io/kubermatic/v2/pkg/ee/metering
@@ -182,6 +226,8 @@ products:
 
   - name: Gatekeeper (OPA)
     source: https://github.com/open-policy-agent/gatekeeper
+    images:
+      - docker.io/openpolicyagent/gatekeeper
     occurrences:
       - goConstant:
           package: k8c.io/kubermatic/v2/pkg/controller/user-cluster-controller-manager/resources/resources/gatekeeper
@@ -189,6 +235,10 @@ products:
 
   - name: Vertical Pod Autoscaler (VPA)
     source: https://github.com/kubernetes/autoscaler/tree/master/vertical-pod-autoscaler
+    images:
+      - registry.k8s.io/autoscaling/vpa-admission-controller
+      - registry.k8s.io/autoscaling/vpa-recommender
+      - registry.k8s.io/autoscaling/vpa-updater
     occurrences:
       - goConstant:
           package: k8c.io/kubermatic/v2/pkg/controller/operator/common/vpa
@@ -196,6 +246,8 @@ products:
 
   - name: Envoy
     source: https://github.com/envoyproxy/envoy/
+    images:
+      - docker.io/envoyproxy/envoy
     occurrences:
       - goConstant:
           package: k8c.io/kubermatic/v2/pkg/resources/nodeportproxy
@@ -206,6 +258,8 @@ products:
 
   - name: node-local-dns
     source: https://github.com/kubernetes/kubernetes/blob/master/cluster/addons/dns/nodelocaldns/nodelocaldns.yaml
+    images:
+      - registry.k8s.io/dns/k8s-dns-node-cache
     occurrences:
       - goConstant:
           package: k8c.io/kubermatic/v2/pkg/controller/user-cluster-controller-manager/resources/resources/node-local-dns
@@ -213,6 +267,8 @@ products:
 
   - name: Velero
     source: https://github.com/vmware-tanzu/velero
+    images:
+      - quay.io/kubermatic-mirror/images/velero
     occurrences:
       - helmChart: { directory: charts/backup/velero }
       - goConstant:
@@ -221,6 +277,8 @@ products:
 
   - name: Velero AWS Plugin
     source: https://github.com/vmware-tanzu/velero-plugin-for-aws
+    images:
+      - quay.io/kubermatic-mirror/images/velero-plugin-for-aws
     occurrences:
       - goConstant:
           package: k8c.io/kubermatic/v2/pkg/ee/cluster-backup/user-cluster/velero-controller/resources
@@ -249,6 +307,8 @@ products:
 
   - name: Alloy
     source: https://github.com/grafana/alloy
+    images:
+      - docker.io/grafana/alloy
     occurrences:
       - helmChart: { directory: charts/logging/alloy }
       - goConstant:
@@ -304,6 +364,8 @@ products:
 
   - name: kube-state-metrics
     source: https://github.com/kubernetes/kube-state-metrics
+    images:
+      - registry.k8s.io/kube-state-metrics/kube-state-metrics
     occurrences:
       - helmChart:
           directory: charts/monitoring/kube-state-metrics
@@ -318,6 +380,8 @@ products:
 
   - name: Prometheus
     source: https://github.com/prometheus/prometheus
+    images:
+      - quay.io/prometheus/prometheus
     occurrences:
       - helmChart:
           directory: charts/monitoring/prometheus
@@ -340,7 +404,136 @@ products:
 
   - name: Flatcar Linux Update Operator
     source: https://github.com/flatcar/flatcar-linux-update-operator
+    images:
+      - quay.io/kubermatic-mirror/images/flatcar/flatcar-linux-update-operator
     occurrences:
       - goConstant:
           package: k8c.io/kubermatic/v2/pkg/controller/user-cluster-controller-manager/flatcar/resources
           constant: operatorVersion
+
+  - name: Application Catalog Manager
+    source: https://github.com/kubermatic/application-catalog-manager
+    images:
+      - quay.io/kubermatic/application-catalog-manager
+    occurrences:
+      - goConstant:
+          package: k8c.io/kubermatic/v2/pkg/defaulting
+          constant: DefaultApplicationManagerImageTag
+
+  - name: Envoy Gateway
+    source: https://github.com/envoyproxy/gateway
+    images:
+      - docker.io/envoyproxy/gateway
+    # the KubeLB tenant proxy image is written inline in pkg/ee/kubelb/resources/seed-cluster/images.go
+    occurrences:
+      - helmChart: { directory: charts/envoy-gateway-controller }
+
+  - name: etcd
+    source: https://github.com/etcd-io/etcd
+    images:
+      - registry.k8s.io/etcd
+    occurrences:
+      - goFunction:
+          function: callEtcdVersion
+
+  - name: HTTP Prober
+    source: https://github.com/kubermatic/kubermatic/tree/main/cmd/http-prober
+    images:
+      - quay.io/kubermatic/http-prober
+    occurrences:
+      - goConstant:
+          package: k8c.io/kubermatic/v2/pkg/resources/apiserver
+          constant: tag
+
+  - name: Kube-OVN
+    source: https://github.com/kubeovn/kube-ovn
+    occurrences:
+      - helmChart: { directory: charts/local-kube-ovn }
+
+  - name: Kyverno (Enterprise Edition)
+    source: https://github.com/kyverno/kyverno
+    images:
+      - reg.kyverno.io/kyverno/background-controller
+      - reg.kyverno.io/kyverno/cleanup-controller
+      - reg.kyverno.io/kyverno/kyverno
+      - reg.kyverno.io/kyverno/kyvernopre
+      - reg.kyverno.io/kyverno/reports-controller
+    occurrences:
+      - goConstant:
+          package: k8c.io/kubermatic/v2/pkg/ee/kyverno/resources/seed-cluster/common
+          constant: KyvernoVersion
+
+  - name: NGINX (MLA gateway)
+    source: https://github.com/nginx/docker-nginx-unprivileged
+    images:
+      - docker.io/nginxinc/nginx-unprivileged
+    occurrences:
+      - goConstant:
+          package: k8c.io/kubermatic/v2/pkg/controller/seed-controller-manager/mla
+          constant: version
+
+  - name: Prometheus Config Reloader
+    source: https://github.com/prometheus-operator/prometheus-operator
+    images:
+      - quay.io/prometheus-operator/prometheus-config-reloader
+    occurrences:
+      - goConstant:
+          package: k8c.io/kubermatic/v2/pkg/controller/user-cluster-controller-manager/resources/resources/mla/logging-agent
+          constant: reloaderTag
+      - goConstant:
+          package: k8c.io/kubermatic/v2/pkg/controller/user-cluster-controller-manager/resources/resources/mla/monitoring-agent
+          constant: reloaderTag
+
+  - name: Web Terminal
+    source: https://github.com/kubermatic/dashboard/tree/main/hack/images/web-terminal
+    images:
+      - quay.io/kubermatic/web-terminal
+    occurrences:
+      - goConstant:
+          package: k8c.io/kubermatic/v2/pkg/resources
+          constant: WEBTerminalImage
+
+  # The products below have no occurrences, because no occurrence kind can read their version.
+  - name: CSI sidecars
+    source: https://github.com/kubernetes-csi
+    images:
+      - quay.io/openshift/origin-csi-external-attacher
+      - quay.io/openshift/origin-csi-external-provisioner
+      - quay.io/openshift/origin-csi-livenessprobe
+      - registry.k8s.io/sig-storage/csi-attacher
+      - registry.k8s.io/sig-storage/csi-provisioner
+      - registry.k8s.io/sig-storage/csi-resizer
+      - registry.k8s.io/sig-storage/csi-snapshotter
+    # written inline in pkg/resources/csi/{kubevirt,vmwareclouddirector}/deployment.go
+
+  - name: Fluent Bit
+    source: https://github.com/fluent/fluent-bit
+    images:
+      - docker.io/fluent/fluent-bit
+    # written inline in pkg/resources/apiserver/deployment.go
+
+  - name: Kubermatic (KKP)
+    source: https://github.com/kubermatic/kubermatic
+    images:
+      - quay.io/kubermatic/addons
+      - quay.io/kubermatic/dashboard-ee
+      - quay.io/kubermatic/etcd-launcher
+      - quay.io/kubermatic/kubermatic-ee
+      - quay.io/kubermatic/network-interface-manager
+      - quay.io/kubermatic/nodeport-proxy
+      - quay.io/kubermatic/user-ssh-keys-agent
+    # released together with KKP
+
+  - name: Kubernetes
+    source: https://github.com/kubernetes/kubernetes
+    images:
+      - registry.k8s.io/kube-apiserver
+      - registry.k8s.io/kube-controller-manager
+      - registry.k8s.io/kube-scheduler
+    # see DefaultKubernetesVersioning in pkg/defaulting/configuration.go
+
+  - name: s3cmd
+    source: https://github.com/s3tools/s3cmd
+    images:
+      - docker.io/d3fk/s3cmd
+    # written inline in DefaultBackupStoreContainer in pkg/defaulting/configuration.go
