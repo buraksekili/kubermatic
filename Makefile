@@ -147,6 +147,12 @@ verify:
 	./hack/verify-codegen.sh
 	./hack/verify-import-order.sh
 
+# This is not part of the unit tests, because go/types has data races that fail with -race.
+# -count=1 because Go's test cache does not notice packages that were added.
+.PHONY: verify-mirrored-images
+verify-mirrored-images:
+	go test -count=1 -tags verify -run TestMirrorImagesCollectsEveryWorkload ./pkg/install/images
+
 .PHONY: check-dependencies
 check-dependencies:
 	go mod tidy

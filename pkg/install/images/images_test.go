@@ -30,6 +30,7 @@ import (
 	addonutil "k8c.io/kubermatic/v2/pkg/addon"
 	"k8c.io/kubermatic/v2/pkg/cni"
 	"k8c.io/kubermatic/v2/pkg/defaulting"
+	"k8c.io/kubermatic/v2/pkg/features"
 	kubermaticlog "k8c.io/kubermatic/v2/pkg/log"
 	"k8c.io/kubermatic/v2/pkg/resources"
 	"k8c.io/kubermatic/v2/pkg/resources/certificates"
@@ -186,6 +187,35 @@ func TestGetImagesForVersionIncludesRuntimeImages(t *testing.T) {
 				if !found {
 					t.Errorf("Expected an image from %q to be listed, but there was none", repo)
 				}
+			}
+		})
+	}
+}
+
+func TestGetImagesForVersionIncludesApplicationCatalogManager(t *testing.T) {
+	const image = defaulting.DefaultApplicationManagerImageRepository + ":" + defaulting.DefaultApplicationManagerImageTag
+
+	for _, enabled := range []bool{true, false} {
+		t.Run(fmt.Sprintf("feature gate %v", enabled), func(t *testing.T) {
+			config, err := defaulting.DefaultConfiguration(&kubermaticv1.KubermaticConfiguration{
+				Spec: kubermaticv1.KubermaticConfigurationSpec{
+					FeatureGates: map[string]bool{features.ExternalApplicationCatalogManager: enabled},
+				},
+			}, zap.NewNop().Sugar())
+			if err != nil {
+				t.Fatalf("Failed to default KubermaticConfiguration: %v", err)
+			}
+
+			clusterVersion := &version.Version{Version: config.Spec.Versions.Default.Semver()}
+			cloudSpec := GetFilteredCloudSpecs(sets.New(string(kubermaticv1.BringYourOwnCloudProvider)))[0]
+
+			images, err := GetImagesForVersion(logrus.New(), clusterVersion, cloudSpec, GetCNIPlugins()[0], true, config, nil, kubermatic.GetFakeVersions(), certificates.NewFakeCABundle(), "")
+			if err != nil {
+				t.Fatalf("Failed to get images: %v", err)
+			}
+
+			if got := sets.New(images...).Has(image); got != enabled {
+				t.Errorf("Expected image %q to be listed: %v, got %v", image, enabled, got)
 			}
 		})
 	}

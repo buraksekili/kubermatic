@@ -62,6 +62,7 @@ try() {
 }
 
 try "Verify code generation" make verify
+try "Verify mirrored images" make verify-mirrored-images
 try "Spellcheck" make spellcheck
 try "Verify go.mod" make check-dependencies
 try "Verify generated documentation" ./hack/verify-docs.sh

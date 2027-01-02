@@ -28,6 +28,7 @@ run:
     - ipam
     - kubevirt
     - logout
+    - verify
 
 linters:
   default: none
